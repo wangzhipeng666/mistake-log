@@ -1,0 +1,15 @@
+**
+!app/
+!app/**
+!selfhost/
+!selfhost/**
+!public/
+!public/**
+!package.json
+!package-lock.json
+!.npmrc
+!tsconfig.json
+**/node_modules
+**/.env*
+**/*.mlog
+**/*.sqlite*

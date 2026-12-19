@@ -1,0 +1,18 @@
+services:
+  notebook:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      NOTEBOOK_PASSWORD: ${NOTEBOOK_PASSWORD:?请先运行启动脚本生成 .env}
+      REQUIRE_IMPORT: ${REQUIRE_IMPORT:-0}
+    ports:
+      - "127.0.0.1:${PORT:-3080}:3080"
+    volumes:
+      - notebook-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  notebook-data:
+    name: ${DATA_VOLUME:-mistake_log_data}
